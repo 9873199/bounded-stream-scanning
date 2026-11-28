@@ -25,6 +25,18 @@ type Finding struct {
 
 	Match string
 
+	// StartByte and EndByte are the half-open byte interval in the original
+	// file. They are the stable identity used by stream mode. They are omitted
+	// from serialized reports to preserve the existing report schema.
+	StartByte int64 `json:"-"`
+	EndByte   int64 `json:"-"`
+
+	// LocationPrecision describes what the line/column fields point at.
+	// "byte" means the exact raw match bytes, "encoded-span" means the original
+	// encoded token that decoded to the match, and "file" means a path-only
+	// finding. It is omitted from serialized reports.
+	LocationPrecision string `json:"-"`
+
 	// Captured secret
 	Secret string
 

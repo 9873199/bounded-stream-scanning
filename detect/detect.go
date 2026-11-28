@@ -279,6 +279,15 @@ func (d *Detector) DetectContext(ctx context.Context, fragment Fragment) []repor
 	}
 	d.TotalBytes.Add(uint64(len(fragment.Bytes)))
 
+	findings := d.detectContext(ctx, fragment)
+	return filter(findings, d.Redact)
+}
+
+// detectContext performs a detection pass without filtering or redacting the
+// results. Callers that need to combine findings from multiple windows (for
+// example, the bounded stream scanner) are responsible for applying filter
+// once over the complete set.
+func (d *Detector) detectContext(ctx context.Context, fragment Fragment) []report.Finding {
 	var (
 		findings []report.Finding
 		logger   = func() zerolog.Logger {
@@ -346,6 +355,10 @@ ScanLoop:
 				}
 			}
 
+			if fragment.NoDecode {
+				break ScanLoop
+			}
+
 			// increment the depth by 1 as we start our decoding pass
 			currentDecodeDepth++
 
@@ -364,7 +377,7 @@ ScanLoop:
 		}
 	}
 
-	return filter(findings, d.Redact)
+	return findings
 }
 
 // detectRule scans the given fragment for the given rule and returns a list of findings
@@ -403,6 +416,9 @@ func (d *Detector) detectRule(fragment Fragment, currentRaw string, r config.Rul
 					Match:       "file detected: " + fragment.FilePath,
 					Tags:        r.Tags,
 				}
+				if fragment.TrackSpans {
+					finding.LocationPrecision = "file"
+				}
 				if fragment.CommitInfo != nil {
 					finding.Author = fragment.CommitInfo.AuthorName
 					finding.Date = fragment.CommitInfo.Date
@@ -439,9 +455,20 @@ func (d *Detector) detectRule(fragment Fragment, currentRaw string, r config.Rul
 		}
 	}
 
-	matches := r.Regex.FindAllStringIndex(currentRaw, -1)
+	scanStart := fragment.ScanStart
+	if scanStart < 0 {
+		scanStart = 0
+	}
+	if scanStart > len(currentRaw) {
+		scanStart = len(currentRaw)
+	}
+	matches := r.Regex.FindAllStringIndex(currentRaw[scanStart:], -1)
 	if len(matches) == 0 {
 		return findings
+	}
+	for i := range matches {
+		matches[i][0] += scanStart
+		matches[i][1] += scanStart
 	}
 
 	// TODO profile this, probably should replace with something more efficient
@@ -449,13 +476,14 @@ func (d *Detector) detectRule(fragment Fragment, currentRaw string, r config.Rul
 
 	// use currentRaw instead of fragment.Raw since this represents the current
 	// decoding pass on the text
-	for _, matchIndex := range r.Regex.FindAllStringIndex(currentRaw, -1) {
+	for _, matchIndex := range matches {
 		// Extract secret from match
 		secret := strings.Trim(currentRaw[matchIndex[0]:matchIndex[1]], "\n")
 
 		// For any meta data from decoding
 		var metaTags []string
 		currentLine := ""
+		decodedMatch := false
 
 		// Check if the decoded portions of the segment overlap with the match
 		// to see if its potentially a new match
@@ -466,6 +494,7 @@ func (d *Detector) detectRule(fragment Fragment, currentRaw string, r config.Rul
 				continue
 			}
 
+			decodedMatch = true
 			matchIndex = codec.AdjustMatchIndex(segments, matchIndex)
 			metaTags = append(metaTags, codec.Tags(segments)...)
 			currentLine = codec.CurrentLine(segments, currentRaw)
@@ -499,6 +528,15 @@ func (d *Detector) detectRule(fragment Fragment, currentRaw string, r config.Rul
 			File:        fragment.FilePath,
 			SymlinkFile: fragment.SymlinkFile,
 			Tags:        append(r.Tags, metaTags...),
+		}
+		if fragment.TrackSpans {
+			finding.StartByte = int64(matchIndex[0])
+			finding.EndByte = int64(matchIndex[1])
+			if decodedMatch {
+				finding.LocationPrecision = "encoded-span"
+			} else {
+				finding.LocationPrecision = "byte"
+			}
 		}
 		if fragment.CommitInfo != nil {
 			finding.Author = fragment.CommitInfo.AuthorName
