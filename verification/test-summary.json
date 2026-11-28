@@ -1,0 +1,16 @@
+[
+  {
+    "label": "regression",
+    "exit_code": 0,
+    "passed_cases": 153,
+    "failures": []
+  },
+  {
+    "label": "contract",
+    "exit_code": 1,
+    "passed_cases": 7,
+    "failures": [
+      "TestDelayedGlobalKeywordPreservesEarlierMatch"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "go",
+    "test",
+    "-p=2",
+    "-mod=mod",
+    "-json",
+    "-count=1",
+    "./..."
+  ],
+  "cwd": "D:\\hc\\userFeedback\\cache\\security-selected30-20261129-r1\\evaluation\\uid12446\\contract",
+  "exit_code": 1
+}

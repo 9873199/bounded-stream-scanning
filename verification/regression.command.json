@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "go",
+    "test",
+    "-p=2",
+    "./detect",
+    "-run",
+    "^(TestDetectStream|TestDetectReader|TestStreamDetectReader|TestGetLocation|TestIsNew)",
+    "-json",
+    "-count=1"
+  ],
+  "cwd": "D:\\hc\\userFeedback\\cache\\security-selected30-20261129-r1\\evaluation\\uid12446\\replay-source",
+  "exit_code": 0
+}

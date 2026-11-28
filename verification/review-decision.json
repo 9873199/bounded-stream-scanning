@@ -1,0 +1,11 @@
+{
+  "score": 3,
+  "feedback": "关键字过滤还有漏报：匹配内容在文件开头、规则关键字在后面的行时，同一份文件整文件扫描找到1条，流模式却找到0条，还返回complete。stream.go只在当前窗口找关键字，提前推进了扫描位置，把前面的匹配丢掉了。新增切点测试把关键字都放在匹配串里，没有覆盖两者相隔很远的情况。",
+  "regression_passed": 153,
+  "independent_passed": 7,
+  "independent_failed": 1,
+  "code_evidence": "detect/stream.go::continuousScanner.scan skips a rule and advances its frontier when its keyword is absent from the current window; global whole-file keyword evidence can arrive later",
+  "process_evidence": "All added stream-test keywords occur within their matching patterns; no separated keyword/match test",
+  "failure_witness": "contract/delayed-keyword-initial-result.json",
+  "source_unchanged": true
+}

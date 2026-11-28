@@ -1,0 +1,37 @@
+{"Time":"2026-11-29T06:23:40.2344856+08:00","Action":"start","Package":"local/stream-contract"}
+{"Time":"2026-11-29T06:23:40.3618704+08:00","Action":"run","Package":"local/stream-contract","Test":"TestEveryCutMatchesFullScan"}
+{"Time":"2026-11-29T06:23:40.3624171+08:00","Action":"output","Package":"local/stream-contract","Test":"TestEveryCutMatchesFullScan","Output":"=== RUN   TestEveryCutMatchesFullScan\n"}
+{"Time":"2026-11-29T06:23:40.3667908+08:00","Action":"output","Package":"local/stream-contract","Test":"TestEveryCutMatchesFullScan","Output":"--- PASS: TestEveryCutMatchesFullScan (0.00s)\n"}
+{"Time":"2026-11-29T06:23:40.3667908+08:00","Action":"pass","Package":"local/stream-contract","Test":"TestEveryCutMatchesFullScan","Elapsed":0}
+{"Time":"2026-11-29T06:23:40.3667908+08:00","Action":"run","Package":"local/stream-contract","Test":"TestDelayedGlobalKeywordPreservesEarlierMatch"}
+{"Time":"2026-11-29T06:23:40.3667908+08:00","Action":"output","Package":"local/stream-contract","Test":"TestDelayedGlobalKeywordPreservesEarlierMatch","Output":"=== RUN   TestDelayedGlobalKeywordPreservesEarlierMatch\n"}
+{"Time":"2026-11-29T06:23:40.485123+08:00","Action":"output","Package":"local/stream-contract","Test":"TestDelayedGlobalKeywordPreservesEarlierMatch","Output":"    contract_test.go:31: whole-file=1 stream=0 while status=complete and rule eligible=true\n"}
+{"Time":"2026-11-29T06:23:40.485123+08:00","Action":"output","Package":"local/stream-contract","Test":"TestDelayedGlobalKeywordPreservesEarlierMatch","Output":"--- FAIL: TestDelayedGlobalKeywordPreservesEarlierMatch (0.12s)\n"}
+{"Time":"2026-11-29T06:23:40.485123+08:00","Action":"fail","Package":"local/stream-contract","Test":"TestDelayedGlobalKeywordPreservesEarlierMatch","Elapsed":0.12}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"run","Package":"local/stream-contract","Test":"TestDuplicateTextRetainsDistinctSpans"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"output","Package":"local/stream-contract","Test":"TestDuplicateTextRetainsDistinctSpans","Output":"=== RUN   TestDuplicateTextRetainsDistinctSpans\n"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"output","Package":"local/stream-contract","Test":"TestDuplicateTextRetainsDistinctSpans","Output":"--- PASS: TestDuplicateTextRetainsDistinctSpans (0.00s)\n"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"pass","Package":"local/stream-contract","Test":"TestDuplicateTextRetainsDistinctSpans","Elapsed":0}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"run","Package":"local/stream-contract","Test":"TestFileBoundariesStayIndependent"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"output","Package":"local/stream-contract","Test":"TestFileBoundariesStayIndependent","Output":"=== RUN   TestFileBoundariesStayIndependent\n"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"output","Package":"local/stream-contract","Test":"TestFileBoundariesStayIndependent","Output":"--- PASS: TestFileBoundariesStayIndependent (0.00s)\n"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"pass","Package":"local/stream-contract","Test":"TestFileBoundariesStayIndependent","Elapsed":0}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"run","Package":"local/stream-contract","Test":"TestUnboundedRuleRejectedBeforeRead"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"output","Package":"local/stream-contract","Test":"TestUnboundedRuleRejectedBeforeRead","Output":"=== RUN   TestUnboundedRuleRejectedBeforeRead\n"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"output","Package":"local/stream-contract","Test":"TestUnboundedRuleRejectedBeforeRead","Output":"--- PASS: TestUnboundedRuleRejectedBeforeRead (0.00s)\n"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"pass","Package":"local/stream-contract","Test":"TestUnboundedRuleRejectedBeforeRead","Elapsed":0}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"run","Package":"local/stream-contract","Test":"TestCancelledScanIsPartial"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"output","Package":"local/stream-contract","Test":"TestCancelledScanIsPartial","Output":"=== RUN   TestCancelledScanIsPartial\n"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"output","Package":"local/stream-contract","Test":"TestCancelledScanIsPartial","Output":"--- PASS: TestCancelledScanIsPartial (0.00s)\n"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"pass","Package":"local/stream-contract","Test":"TestCancelledScanIsPartial","Elapsed":0}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"run","Package":"local/stream-contract","Test":"TestDefaultOutputRedactsSecret"}
+{"Time":"2026-11-29T06:23:40.4856655+08:00","Action":"output","Package":"local/stream-contract","Test":"TestDefaultOutputRedactsSecret","Output":"=== RUN   TestDefaultOutputRedactsSecret\n"}
+{"Time":"2026-11-29T06:23:40.4867413+08:00","Action":"output","Package":"local/stream-contract","Test":"TestDefaultOutputRedactsSecret","Output":"--- PASS: TestDefaultOutputRedactsSecret (0.00s)\n"}
+{"Time":"2026-11-29T06:23:40.4867413+08:00","Action":"pass","Package":"local/stream-contract","Test":"TestDefaultOutputRedactsSecret","Elapsed":0}
+{"Time":"2026-11-29T06:23:40.4867413+08:00","Action":"run","Package":"local/stream-contract","Test":"TestWorkingBufferRemainsBounded"}
+{"Time":"2026-11-29T06:23:40.4867413+08:00","Action":"output","Package":"local/stream-contract","Test":"TestWorkingBufferRemainsBounded","Output":"=== RUN   TestWorkingBufferRemainsBounded\n"}
+{"Time":"2026-11-29T06:23:40.4998397+08:00","Action":"output","Package":"local/stream-contract","Test":"TestWorkingBufferRemainsBounded","Output":"--- PASS: TestWorkingBufferRemainsBounded (0.01s)\n"}
+{"Time":"2026-11-29T06:23:40.5166828+08:00","Action":"pass","Package":"local/stream-contract","Test":"TestWorkingBufferRemainsBounded","Elapsed":0.01}
+{"Time":"2026-11-29T06:23:40.5166828+08:00","Action":"output","Package":"local/stream-contract","Output":"FAIL\n"}
+{"Time":"2026-11-29T06:23:40.5303913+08:00","Action":"output","Package":"local/stream-contract","Output":"FAIL\tlocal/stream-contract\t0.296s\n"}
+{"Time":"2026-11-29T06:23:40.5303913+08:00","Action":"fail","Package":"local/stream-contract","Elapsed":0.296}

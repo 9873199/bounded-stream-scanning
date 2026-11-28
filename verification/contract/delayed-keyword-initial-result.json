@@ -1,0 +1,9 @@
+{
+  "bytes_read": 541,
+  "keyword_distance": 529,
+  "rule_eligible": true,
+  "source_bytes": 541,
+  "stream_findings": 0,
+  "stream_status": "complete",
+  "whole_file_findings": 1
+}
